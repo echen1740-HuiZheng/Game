@@ -190,28 +190,24 @@
         <div class="hud-stars"><span>⭐</span><strong id="round-stars">0</strong></div>
       </div>
 
-      <!-- 3D Cinematic Stage -->
+      <!-- 3D Interactive Multi-Character Stage -->
       <div class="cinema-stage" id="cinema-stage">
         <img id="cinema-bg" src="assets/scene-prologue.jpg" alt="Story Scene" class="cinema-bg" />
         <div class="cinema-vignette"></div>
 
-        <!-- Dynamic per-scene animated particles & web/wing effects -->
+        <!-- Dynamic per-scene ambient particles -->
         <div id="cinema-fx-layer" class="cinema-fx-layer" aria-hidden="true"></div>
 
-        <!-- Active Speaker Animated Character Rig -->
-        <div id="vn-dialogue-layer" class="vn-dialogue-layer">
-          <div class="vn-actor-stage" id="vn-actor-stage">
-            <div class="actor-web-rope" aria-hidden="true"></div>
-            <div class="actor-fairy-wing wing-left" aria-hidden="true"></div>
-            <div class="actor-fairy-wing wing-right" aria-hidden="true"></div>
-            <div class="vn-portrait-wrap" id="vn-portrait-wrap">
-              <div class="voice-ring-pulse" aria-hidden="true"></div>
-              <img id="vn-portrait" src="assets/char-princess.jpg" alt="Speaker" class="vn-portrait" />
-              <span class="vn-mood-badge" id="vn-mood-badge">✨</span>
-            </div>
-          </div>
+        <!-- Multi-Character Face-to-Face Stage Layer (Left / Center / Right Actors + Interaction FX) -->
+        <div id="stage-actors-layer" class="stage-actors-layer">
+          <div id="stage-actors-row" class="stage-actors-row"></div>
+          <div id="stage-interaction-fx" class="stage-interaction-fx" aria-hidden="true"></div>
+        </div>
 
-          <div class="vn-dialog-card">
+        <!-- Speech Bubble Overlay with Dynamic Tail Pointing to Active Speaker -->
+        <div id="vn-dialogue-layer" class="vn-dialogue-layer">
+          <div class="vn-dialog-card" id="vn-dialog-card">
+            <div class="vn-bubble-tail tail-left" id="vn-bubble-tail" aria-hidden="true"></div>
             <div class="vn-speaker-bar">
               <div class="vn-speaker-left">
                 <span class="vn-speaker-name" id="vn-speaker-name">冰雪玫瑰公主 艾琳</span>
@@ -227,7 +223,7 @@
             <!-- Next Dialogue Button -->
             <div id="vn-next-row" class="vn-next-row">
               <button id="btn-vn-next" class="action-btn primary-btn pulse-btn">
-                <span id="btn-vn-next-label" data-i18n="btn_continue">繼續故事 ▶</span>
+                <span id="btn-vn-next-label" data-i18n="btn_continue">繼續對話 ▶</span>
               </button>
             </div>
           </div>

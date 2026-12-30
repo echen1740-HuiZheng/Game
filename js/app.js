@@ -196,10 +196,9 @@
   }
 
   function setSpeakingVisual(active) {
-    const actor = $('#vn-actor-stage');
     const eq = $('#vn-voice-eq');
-    if (actor) actor.classList.toggle('is-speaking', active);
     if (eq) eq.classList.toggle('hidden', !active);
+    $$('.stage-actor.is-speaker').forEach((a) => a.classList.toggle('is-talking', active));
   }
 
   function runTypewriter(el, fullText) {
@@ -271,34 +270,125 @@
 
     if (step.type === 'dialogue') {
       $('#cinema-stage').classList.remove('compact-mode');
+      $('#cinema-stage').classList.add('dialogue-focus');
+      $('#stage-actors-layer').classList.remove('hidden');
       $('#vn-dialogue-layer').classList.remove('hidden');
       $('#minigame-panel').classList.add('hidden');
       renderDialogueStep(step, true);
     } else if (step.type === 'minigame') {
       $('#cinema-stage').classList.add('compact-mode');
+      $('#cinema-stage').classList.remove('dialogue-focus');
+      $('#stage-actors-layer').classList.add('hidden');
       $('#vn-dialogue-layer').classList.add('hidden');
       $('#minigame-panel').classList.remove('hidden');
       launchStoryMiniGame(step);
     }
   }
 
+  function triggerStageInteraction(step, cast, speakerIdx) {
+    const fxLayer = $('#stage-interaction-fx');
+    if (!fxLayer) return;
+    fxLayer.innerHTML = '';
+
+    const actors = $$('.stage-actor');
+    const action = step.action || 'wave';
+    const isLeftSpeaker = speakerIdx === 0;
+    const isRightSpeaker = speakerIdx === cast.length - 1;
+
+    if (action === 'wave') {
+      const spEl = actors[speakerIdx];
+      if (spEl) spEl.classList.add(isRightSpeaker ? 'act-lean-left' : 'act-lean-right');
+    } else if (action === 'gasp') {
+      actors.forEach((a) => a.classList.add('act-gasp'));
+      fxLayer.innerHTML = '<div class="center-burst-fx">❗😱💨</div>';
+    } else if (action === 'send_heart' || action === 'send_magic' || action === 'web_pass') {
+      const dirCls = isRightSpeaker ? 'fly-r2l' : 'fly-l2r';
+      const icon = action === 'send_heart' ? '💖' : (action === 'send_magic' ? '✨🌟' : '🕸️⚡');
+      fxLayer.innerHTML = `
+        <span class="fly-fx-item ${dirCls}" style="animation-delay:0s">${icon}</span>
+        <span class="fly-fx-item ${dirCls}" style="animation-delay:0.14s;top:36%">${icon}</span>
+        <span class="fly-fx-item ${dirCls}" style="animation-delay:0.26s;top:52%">✨</span>
+      `;
+      if (action === 'web_pass') window.AudioEngine.playWebShoot();
+      else window.AudioEngine.playSparkle();
+      actors.forEach((a, idx) => {
+        if (idx === speakerIdx) a.classList.add(isRightSpeaker ? 'act-lean-left' : 'act-lean-right');
+        else a.classList.add('act-receive');
+      });
+    } else if (action === 'highfive') {
+      window.AudioEngine.playSuccess();
+      if (actors[0]) actors[0].classList.add('act-highfive-l');
+      if (actors[actors.length - 1]) actors[actors.length - 1].classList.add('act-highfive-r');
+      setTimeout(() => {
+        fxLayer.innerHTML = '<div class="center-burst-fx">🙌✨💥</div>';
+      }, 280);
+    } else if (action === 'team_cheer') {
+      window.AudioEngine.playFanfare();
+      actors.forEach((a, i) => {
+        a.style.animationDelay = `${i * 0.12}s`;
+        a.classList.add('act-cheer');
+      });
+      fxLayer.innerHTML = '<div class="center-burst-fx">🎉🎆🏆</div>';
+    }
+  }
+
   function renderDialogueStep(step, autoSpeak) {
-    const charObj = window.STORY_DATA.characters[step.speaker] || window.STORY_DATA.characters.princess;
-    const actorStage = $('#vn-actor-stage');
-    if (actorStage) {
-      actorStage.classList.remove('anim-royal', 'anim-fairy', 'anim-web', 'is-speaking');
-      if (charObj.anim) actorStage.classList.add(charObj.anim);
+    const cast = step.cast && step.cast.length ? step.cast : [step.speaker || 'princess'];
+    const speakerId = step.speaker || cast[0];
+    const speakerIdx = Math.max(0, cast.indexOf(speakerId));
+    const charObj = window.STORY_DATA.characters[speakerId] || window.STORY_DATA.characters.princess;
+
+    // 1. Render all characters on stage facing each other!
+    const actorsRow = $('#stage-actors-row');
+    actorsRow.classList.toggle('three-cast', cast.length >= 3);
+    actorsRow.innerHTML = cast.map((cid, idx) => {
+      const c = window.STORY_DATA.characters[cid] || window.STORY_DATA.characters.princess;
+      const isSpeaker = cid === speakerId;
+      const posCls = idx === 0 ? 'pos-left' : (idx === cast.length - 1 ? 'pos-right' : 'pos-center');
+      const faceCls = idx === cast.length - 1 && cast.length >= 2 ? 'face-left' : '';
+      const emote = (step.emotes && step.emotes[cid]) || (isSpeaker ? (step.mood || '✨') : '');
+      return `
+        <div class="stage-actor ${c.anim || ''} ${posCls} ${faceCls} ${isSpeaker ? 'is-speaker' : 'is-listener'}" data-char="${cid}" title="${pick(c.name)}">
+          <div class="actor-body-rig">
+            <div class="actor-web-rope" aria-hidden="true"></div>
+            <div class="actor-fairy-wing wing-left" aria-hidden="true"></div>
+            <div class="actor-fairy-wing wing-right" aria-hidden="true"></div>
+            <div class="actor-standee-frame">
+              <img src="${assetUrl(c.portrait)}" alt="${pick(c.name)}" class="actor-standee-img" />
+            </div>
+            <span class="actor-emote-bubble ${emote ? '' : 'hidden'}">${emote}</span>
+          </div>
+          <span class="actor-name-chip">${pick(c.name)}</span>
+        </div>
+      `;
+    }).join('');
+
+    // Allow child to tap any character on stage to make them bounce & chime!
+    $$('.stage-actor').forEach((el) => {
+      el.addEventListener('click', () => {
+        const cid = el.dataset.char;
+        window.AudioEngine.playCharacterChime(cid);
+        el.classList.remove('act-gasp');
+        void el.offsetWidth;
+        el.classList.add('act-gasp');
+      });
+    });
+
+    // 2. Point speech bubble tail directly toward active speaker!
+    const tail = $('#vn-bubble-tail');
+    if (tail) {
+      tail.classList.remove('tail-left', 'tail-center', 'tail-right');
+      if (cast.length === 1 || (cast.length === 3 && speakerIdx === 1)) tail.classList.add('tail-center');
+      else if (speakerIdx === 0) tail.classList.add('tail-left');
+      else tail.classList.add('tail-right');
     }
 
-    const portraitWrap = $('#vn-portrait-wrap');
-    portraitWrap.style.animation = 'none';
-    void portraitWrap.offsetWidth;
-    portraitWrap.style.animation = '';
+    // 3. Play choreographed character-to-character interaction FX!
+    if (autoSpeak) {
+      triggerStageInteraction(step, cast, speakerIdx);
+    }
 
-    $('#vn-portrait').src = assetUrl(charObj.portrait);
-    $('#vn-mood-badge').textContent = step.mood || '✨';
     $('#vn-speaker-name').textContent = pick(charObj.name);
-
     const line = pick(step.text);
     const lineEl = $('#vn-line-text');
     if (autoSpeak) runTypewriter(lineEl, line);

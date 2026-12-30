@@ -49,10 +49,13 @@ window.STORY_DATA = {
   },
 
   /* =========================================================
-     MULTI-BEAT STORY EPISODES WITH INTEGRATED MINI-GAMES
-     Each chapter has a sequence of steps:
-       - type: 'dialogue' (animated 3D scene + character portrait + optional interactive choices!)
-       - type: 'minigame' (2-3 questions or memory board seamlessly embedded in the story!)
+     MULTI-CHARACTER FACE-TO-FACE STORY EPISODES
+     Every dialogue beat defines:
+       - cast: array of 2 or 3 character IDs standing on stage together!
+       - speaker: which character on stage is talking
+       - emotes: per-character live reaction emotes { princess: '😲', hearty: '💖' }
+       - action: choreographed character-to-character animation:
+           'wave' | 'gasp' | 'send_magic' | 'send_heart' | 'web_pass' | 'highfive' | 'team_cheer'
      ========================================================= */
   chapters: {
     prologue: {
@@ -62,28 +65,43 @@ window.STORY_DATA = {
       title: { zh: '序幕：星願樹的奇蹟', en: 'Prologue: The Starwish Tree' },
       steps: [
         {
-          type: 'dialogue', scene: 'prologue', speaker: 'princess', mood: '✨',
+          type: 'dialogue', scene: 'prologue',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'princess',
+          emotes: { princess: '👋', hearty: '😊', spidey: '✨' }, action: 'wave',
           text: {
-            zh: '歡迎來到星願王國！今晚太陽下山後，我們原本要在彩虹星願樹下舉辦最盛大的派對，可是……',
-            en: 'Welcome to the Starwish Kingdom! Tonight we planned a grand party under the Rainbow Starwish Tree, but...'
+            zh: '哈囉哈蒂、小蜘蛛彼得！今晚太陽下山後，我們要在星願樹下辦大派對，你們都準備好了嗎？',
+            en: 'Hi Hearty! Hi Spidey! Tonight is our big party under the Starwish Tree—are you both ready?'
           }
         },
         {
-          type: 'dialogue', scene: 'prologue', speaker: 'hearty', mood: '😲',
+          type: 'dialogue', scene: 'prologue',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'hearty',
+          emotes: { princess: '😲', hearty: '😱', spidey: '❗' }, action: 'gasp',
           text: {
-            zh: '啾啾～大事不好了！剛才一陣調皮的魔法旋風吹過，把樹上四顆發光的「星願水晶」全都吹散到不同世界裡去了！',
-            en: 'Choo-choo! Oh no! A mischievous magic breeze blew the four glowing Starwish Crystals away into different worlds!'
+            zh: '啾啾～艾琳公主快看天空！一陣調皮的魔法旋風把四顆「星願水晶」全都吹到不同世界裡去了！',
+            en: 'Choo-choo! Princess Elin, look up! A sneaky magic breeze just blew all four Starwish Crystals away!'
           }
         },
         {
-          type: 'dialogue', scene: 'prologue', speaker: 'spidey', mood: '💪',
+          type: 'dialogue', scene: 'prologue',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'spidey',
+          emotes: { princess: '🌟', hearty: '💖', spidey: '🕸️' }, action: 'web_pass',
           text: {
-            zh: '別擔心！蜘蛛小隊隨時準備出動！我們只需要一位最聰明、最有愛心的「小小星願隊長」帶我們一起找回水晶——就是你喔！',
-            en: 'Don’t worry! Team Spidey is ready to swing into action! We just need a super smart and kind Starwish Captain to lead us—that’s YOU!'
+            zh: '別擔心艾琳公主！我的蜘蛛感應追蹤到水晶的方向了！只要加上螢幕前的小小星願隊長，我們一定能全部找回來！',
+            en: 'Don’t worry, Princess! My Spider-Sense tracked them down! With our Starwish Captain here, we’ll rescue them all!'
+          }
+        },
+        {
+          type: 'dialogue', scene: 'prologue',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'hearty',
+          emotes: { princess: '🙌', hearty: '🥳', spidey: '🙌' }, action: 'highfive',
+          text: {
+            zh: '太棒了！那我們先擊掌打氣，一起出發去艾琳公主的冰雪玫瑰城堡吧！小隊長準備好了嗎？',
+            en: 'Yay! High five, team! Let’s head to Princess Elin’s Ice & Rose Castle first! Ready, Captain?'
           },
           choices: [
-            { zh: '✨ 我準備好了！一起去公主城堡吧！', en: '✨ I’m ready! Let’s head to the Princess Castle!' },
-            { zh: '🌟 沒問題！把四顆水晶通通找回來！', en: '🌟 Let’s go find all four crystals together!' }
+            { zh: '🙌 擊掌出發！先救冰雪水晶！', en: '🙌 High five! Let’s rescue the Ice Crystal!' },
+            { zh: '✨ 我準備好了！公主我們來幫你！', en: '✨ I’m ready! Let’s help Princess Elin!' }
           ]
         }
       ]
@@ -96,28 +114,43 @@ window.STORY_DATA = {
       title: { zh: '第 1 章：冰雪玫瑰城堡', en: 'Ch. 1: Ice & Rose Castle' },
       steps: [
         {
-          type: 'dialogue', scene: 'princess', speaker: 'princess', mood: '🌟',
+          type: 'dialogue', scene: 'princess',
+          cast: ['princess', 'hearty'], speaker: 'princess',
+          emotes: { princess: '😟', hearty: '❓' }, action: 'wave',
           text: {
-            zh: '歡迎來到我的冰雪玫瑰大廳！你看，頭頂的魔法水晶燈暗掉了，因為發光的「數字寶石」都被旋風吹到地板上啦！',
-            en: 'Welcome to my Ice and Rose Palace Hall! Look up—our crystal chandelier went dim because its magic number gems scattered everywhere!'
+            zh: '哈蒂你看，我的冰雪水晶燈暗掉了……旋風把上面的魔法數字寶石吹得到處都是，茶會怎麼辦呢？',
+            en: 'Look, Hearty—my crystal chandelier went dim! The wind scattered all the magic number gems!'
           }
         },
         {
-          type: 'dialogue', scene: 'princess', speaker: 'hearty', mood: '💖',
+          type: 'dialogue', scene: 'princess',
+          cast: ['princess', 'hearty'], speaker: 'hearty',
+          emotes: { princess: '🥰', hearty: '💖' }, action: 'send_heart',
           text: {
-            zh: '艾琳公主別擔心，啾啾！小小隊長最會算魔法數字了！只要算對寶石的數量，就可以幫你把水晶燈點亮喔！',
-            en: 'Don’t worry, Princess Elin! Choo-choo! Our little Captain is amazing at magic numbers and can help light up the chandelier!'
+            zh: '啾啾～送你一顆勇氣愛心！艾琳公主別擔心，我請最聰明的小隊長幫忙數寶石，水晶燈一定會亮起來的！',
+            en: 'Choo-choo! Sending you a courage heart! Don’t worry, Princess—our Captain can count the gems with us!'
           }
         },
         {
           type: 'minigame', scene: 'princess', guide: 'princess', game: 'math', variant: 'basic', count: 2,
-          tag: { zh: '💎 段落任務 1：點亮水晶燈第一層', en: '💎 Story Quest 1: Light the Crystal Tier' }
+          tag: { zh: '💎 段落任務 1：幫公主數寶石點亮水晶燈', en: '💎 Story Quest 1: Count Gems for the Chandelier' }
         },
         {
-          type: 'dialogue', scene: 'princess', speaker: 'princess', mood: '🥳',
+          type: 'dialogue', scene: 'princess',
+          cast: ['princess', 'hearty'], speaker: 'princess',
+          emotes: { princess: '✨', hearty: '🤩' }, action: 'send_magic',
           text: {
-            zh: '哇啊！你看金色和冰藍色的星光亮起來了！可是最中間那顆「冰雪星願水晶」被魔法鎖住了，我們再解開兩道數字謎題吧！',
-            en: 'Whoa! Look at the golden-blue sparkles lighting up! Just two more magic number puzzles to unlock the center Ice Crystal!'
+            zh: '哇啊！哈蒂快看！我揮動魔杖，第一層水晶燈真的閃閃發亮了！現在只剩最後一顆大水晶被魔法鎖住囉！',
+            en: 'Whoa, Hearty look! When I wave my wand, the first crystal tier sparkles! Just one more magic lock to open!'
+          }
+        },
+        {
+          type: 'dialogue', scene: 'princess',
+          cast: ['princess', 'hearty'], speaker: 'hearty',
+          emotes: { princess: '💪', hearty: '🌟' }, action: 'wave',
+          text: {
+            zh: '太厲害了！艾琳公主，我們再跟小隊長合力解開這兩道數字挑戰，把「冰雪星願水晶」救出來吧！',
+            en: 'Amazing! Let’s team up with our Captain for two more number puzzles to free the Ice Starwish Crystal!'
           }
         },
         {
@@ -125,10 +158,12 @@ window.STORY_DATA = {
           tag: { zh: '👑 段落任務 2：解鎖冰雪星願水晶', en: '👑 Story Quest 2: Unlock the Ice Crystal' }
         },
         {
-          type: 'dialogue', scene: 'princess', speaker: 'princess', mood: '💎',
+          type: 'dialogue', scene: 'princess',
+          cast: ['princess', 'hearty'], speaker: 'princess',
+          emotes: { princess: '💎', hearty: '🙌' }, action: 'highfive',
           text: {
-            zh: '太神奇了！整座冰雪玫瑰城堡都亮晶晶的！謝謝你幫我們找回第一顆「💎 冰雪星願水晶」！接下來一起去愛心萌可的花園吧！',
-            en: 'Magical! The whole palace is sparkling bright! Thank you for rescuing the Ice Starwish Crystal! Next stop: Hearty’s Garden!'
+            zh: '耶！擊掌慶祝！第一顆「💎 冰雪星願水晶」回來了！哈蒂，接下來我們快飛去你的愛心花語花園吧！',
+            en: 'Yay, high five! The Ice Starwish Crystal is ours! Hearty, next stop is your Heart Blossom Garden!'
           }
         }
       ]
@@ -141,24 +176,30 @@ window.STORY_DATA = {
       title: { zh: '第 2 章：愛心萌可的心情花園', en: 'Ch. 2: Heartsping’s Garden' },
       steps: [
         {
-          type: 'dialogue', scene: 'teenieping', speaker: 'hearty', mood: '🌸',
+          type: 'dialogue', scene: 'teenieping',
+          cast: ['hearty', 'ghost'], speaker: 'hearty',
+          emotes: { hearty: '😢', ghost: '😲' }, action: 'gasp',
           text: {
-            zh: '啾啾～歡迎來到飄浮在雲朵上的愛心花語花園！這裡原本充滿笑聲，但黃金愛心盒被吹開後，好多小精靈因為心情亂糟糟而躲起來了！',
-            en: 'Choo-choo! Welcome to our floating Heart Blossom Garden! The golden Heart Box opened and our little fairies got their feelings all jumbled up!'
+            zh: '幽靈蜘蛛關，太好了你飛來幫忙了！黃金愛心盒被吹開，哭哭萌可和生氣萌可全都躲起來了，啾啾！',
+            en: 'Ghost-Spider, I’m so glad you’re here! The golden Heart Box opened and the fairies are hiding everywhere!'
           }
         },
         {
-          type: 'dialogue', scene: 'teenieping', speaker: 'ghost', mood: '🕸️',
+          type: 'dialogue', scene: 'teenieping',
+          cast: ['hearty', 'ghost'], speaker: 'ghost',
+          emotes: { hearty: '😮', ghost: '🕸️' }, action: 'web_pass',
           text: {
-            zh: '我的蜘蛛感應聽到了！花叢裡有哭哭的小精靈，還有因為畫壞圖畫而鼓起臉生氣的小精靈呢！我們要怎麼安慰他們？',
-            en: 'My Spider-Sense hears them! Some fairies are crying behind the roses, and one got upset about a drawing. How can we help them?'
+            zh: '哈蒂別急！我用蛛絲感應掃描花園——找到了！花叢後面有小精靈在掉眼淚，可是硬抓他會更害怕，怎麼辦？',
+            en: 'Stay calm, Hearty! My Spider-Sense found them behind the roses—but we shouldn’t startle them. What should we do?'
           }
         },
         {
-          type: 'dialogue', scene: 'teenieping', speaker: 'hearty', mood: '💖',
+          type: 'dialogue', scene: 'teenieping',
+          cast: ['hearty', 'ghost'], speaker: 'hearty',
+          emotes: { hearty: '💖', ghost: '💡' }, action: 'send_heart',
           text: {
-            zh: '只要細心讀懂小精靈的心情，做出溫暖善良的選擇，黃金愛心盒就會重新充滿愛心能量喔！小隊長，拜託你了！',
-            en: 'If we understand their feelings and choose kind, caring actions, the Heart Box will glow again! Captain, let’s help them together!'
+            zh: '沒錯關！我們要用愛心魔法，先聽懂小精靈的心情，再用最溫柔善良的話安慰他！小隊長，一起幫忙吧！',
+            en: 'You’re right, Gwen! Let’s use kindness magic—understand their feelings and comfort them gently with our Captain!'
           }
         },
         {
@@ -166,10 +207,12 @@ window.STORY_DATA = {
           tag: { zh: '💖 段落任務 1：聽懂小精靈的心情', en: '💖 Story Quest 1: Understand Feelings' }
         },
         {
-          type: 'dialogue', scene: 'teenieping', speaker: 'hearty', mood: '🥰',
+          type: 'dialogue', scene: 'teenieping',
+          cast: ['hearty', 'ghost'], speaker: 'ghost',
+          emotes: { hearty: '🥰', ghost: '🤩' }, action: 'send_magic',
           text: {
-            zh: '哇～黃金愛心盒飄出粉紅色的星星泡泡了！花壇那邊還有兩位害羞又緊張的小夥伴，一起用溫暖和勇氣陪伴他們吧！',
-            en: 'Yay! Pink star bubbles are floating out of the Heart Box! Two more little friends near the fountain need our kindness and courage!'
+            zh: '哇！哈蒂你看，剛剛那個小精靈擦乾眼淚笑了，黃金愛心盒還飛出粉紅星星！我們再去陪噴水池旁害羞的小夥伴吧！',
+            en: 'Whoa Hearty, look! That fairy is smiling now and pink stars are glowing! Let’s help the shy ones by the fountain!'
           }
         },
         {
@@ -177,10 +220,12 @@ window.STORY_DATA = {
           tag: { zh: '🌸 段落任務 2：分享溫暖與勇氣', en: '🌸 Story Quest 2: Share Kindness & Courage' }
         },
         {
-          type: 'dialogue', scene: 'teenieping', speaker: 'hearty', mood: '🎉',
+          type: 'dialogue', scene: 'teenieping',
+          cast: ['hearty', 'ghost'], speaker: 'hearty',
+          emotes: { hearty: '🙌', ghost: '💖' }, action: 'highfive',
           text: {
-            zh: '啾啾～所有小精靈都開心地轉圈圈啦！第二顆「💖 愛心情緒水晶」回到我們身邊了！快聽，對講機傳來蜘蛛小隊的呼叫！',
-            en: 'Choo-choo! Every fairy is twirling with joy! We rescued the Heart Crystal! Wait—Spidey is calling on the Web-Comms!'
+            zh: '啾啾～我們成功了關！第二顆「💖 愛心情緒水晶」亮起來囉！呀，你的蛛絲對講機響了，是彼得打來的嗎？',
+            en: 'Choo-choo, we did it Gwen! The Heart Crystal is glowing! Ooh, your Web-Comms are ringing—is that Spidey?'
           }
         }
       ]
@@ -193,35 +238,43 @@ window.STORY_DATA = {
       title: { zh: '第 3 章：蜘蛛小隊的城市守護', en: 'Ch. 3: Spidey City Rescue' },
       steps: [
         {
-          type: 'dialogue', scene: 'spidey', speaker: 'spidey', mood: '🕷️',
+          type: 'dialogue', scene: 'spidey',
+          cast: ['spidey', 'ghost', 'spin'], speaker: 'spidey',
+          emotes: { spidey: '❗', ghost: '😲', spin: '⚡' }, action: 'gasp',
           text: {
-            zh: '呼叫星願小隊長！這裡是陽光城市上空！淘氣機器人把公園裡的「英文魔法寶箱」全都吊到雲朵旁邊去了！',
-            en: 'Calling Starwish Captain! We’re swinging above Sunny City! A silly robot lifted all the golden English word chests into the sky!'
+            zh: '關、邁爾斯，太好了你們趕到了！淘氣小機器人把公園裡裝著英文單字的黃金寶箱全都吊上天空啦！',
+            en: 'Ghost-Spider, Spin—glad you’re here! A silly robot lifted all the golden English word chests into the sky!'
           }
         },
         {
-          type: 'dialogue', scene: 'spidey', speaker: 'spin', mood: '⚡',
+          type: 'dialogue', scene: 'spidey',
+          cast: ['spidey', 'ghost', 'spin'], speaker: 'spin',
+          emotes: { spidey: '😎', ghost: '✨', spin: '⚡' }, action: 'web_pass',
           text: {
-            zh: '我的電光蛛絲已經充飽能量！可是每個寶箱都有英文密碼，要聽清楚對講機說的英文單字，才能發射蛛絲拉回來！',
-            en: 'My electro-webs are charged up! Each treasure chest has an English word lock—listen closely to the Web-Comms to grab the right one!'
+            zh: '看我的電光蛛絲！不過彼得，這些寶箱都有英文語音鎖，我們要靠小隊長聽清楚英文單字再一起射蛛絲！',
+            en: 'Electro-webs ready! Spidey, these chests have English voice locks—our Captain needs to listen closely before we shoot!'
           }
         },
         {
-          type: 'dialogue', scene: 'spidey', speaker: 'ghost', mood: '✨',
+          type: 'dialogue', scene: 'spidey',
+          cast: ['spidey', 'ghost', 'spin'], speaker: 'ghost',
+          emotes: { spidey: '🙌', ghost: '🕸️', spin: '🙌' }, action: 'highfive',
           text: {
-            zh: '準備好了嗎？小隊長聽發音，我們一起瞄準寶箱——發射蛛絲！Go Webs Go！',
-            en: 'Ready, Captain? Listen to the English word and aim with us—Go Webs Go!'
+            zh: '蜘蛛小隊加上星願小隊長，天下無敵！大家準備好對準黃金寶箱——Go Webs Go！',
+            en: 'Team Spidey plus our Starwish Captain is unstoppable! Aim for the golden word chests—Go Webs Go!'
           }
         },
         {
           type: 'minigame', scene: 'spidey', guide: 'spidey', game: 'spidey', variant: 'listen', count: 2,
-          tag: { zh: '🕸️ 段落任務 1：聽音發射蛛絲抓寶箱', en: '🕸️ Story Quest 1: Web-Shoot Listening' }
+          tag: { zh: '🕸️ 段落任務 1：聽英文發射蛛絲抓寶箱', en: '🕸️ Story Quest 1: Web-Shoot Listening' }
         },
         {
-          type: 'dialogue', scene: 'spidey', speaker: 'spin', mood: '🤩',
+          type: 'dialogue', scene: 'spidey',
+          cast: ['spidey', 'ghost', 'spin'], speaker: 'spin',
+          emotes: { spidey: '🤩', ghost: '👏', spin: '⚡' }, action: 'web_pass',
           text: {
-            zh: '太帥了！百分百命中！最後兩個黃金寶箱上面少了一個英文字母，小隊長幫我們把字母拼回來，就能拿到水晶了！',
-            en: 'Awesome aim! The last two golden chests are missing one English letter—help us spell them to free the crystal!'
+            zh: '哇喔！彼得你看，兩隻寶箱都穩穩拉回來了！最後兩個密碼寶箱少了一個英文字母，我們跟關一起幫小隊長拼字吧！',
+            en: 'Whoa Spidey, awesome catch! The last two chests are missing one letter—let’s help our Captain spell them!'
           }
         },
         {
@@ -229,10 +282,12 @@ window.STORY_DATA = {
           tag: { zh: '⚡ 段落任務 2：蛛絲英文拼字解鎖', en: '⚡ Story Quest 2: Web Letter Spelling' }
         },
         {
-          type: 'dialogue', scene: 'spidey', speaker: 'spidey', mood: '🏆',
+          type: 'dialogue', scene: 'spidey',
+          cast: ['spidey', 'ghost', 'spin'], speaker: 'spidey',
+          emotes: { spidey: '🏆', ghost: '🎉', spin: '⚡' }, action: 'team_cheer',
           text: {
-            zh: '耶！城市裡所有的寶箱都平安回來了！「🕸️ 蛛絲英文水晶」到手！大家全速出發，去彩虹水晶橋集合吧！',
-            en: 'Woohoo! Every treasure chest is safe and the Web Crystal is ours! Team, let’s swing to the Rainbow Crystal Bridge!'
+            zh: '耶！蜘蛛小隊大勝利！「🕸️ 蛛絲英文水晶」到手！艾琳公主跟哈蒂正在彩虹橋等我們，全速擺盪出發！',
+            en: 'Woohoo, Team Spidey wins! The Web Crystal is ours! Princess Elin and Hearty are waiting at the Rainbow Bridge!'
           }
         }
       ]
@@ -245,17 +300,21 @@ window.STORY_DATA = {
       title: { zh: '第 4 章：全員集合！彩虹橋派對', en: 'Ch. 4: Rainbow Bridge Finale' },
       steps: [
         {
-          type: 'dialogue', scene: 'bridge', speaker: 'princess', mood: '🎆',
+          type: 'dialogue', scene: 'bridge',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'princess',
+          emotes: { princess: '🎆', hearty: '🥰', spidey: '😄' }, action: 'wave',
           text: {
-            zh: '太好了，公主、愛心萌可和蜘蛛小隊終於全員集合在雲端上了！你看，彩虹水晶橋的盡頭就是正在放煙火的星願城堡！',
-            en: 'We’re all together above the clouds! Look—the Starwish Party Castle is sparkling with fireworks at the end of the Rainbow Bridge!'
+            zh: '彼得、哈蒂，我們終於在雲端上大集合了！快看彩虹水晶橋的盡頭，星願派對城堡已經點亮天燈囉！',
+            en: 'Spidey, Hearty—we’re all united above the clouds! Look at the glowing lanterns at the Starwish Castle!'
           }
         },
         {
-          type: 'dialogue', scene: 'bridge', speaker: 'hearty', mood: '🌈',
+          type: 'dialogue', scene: 'bridge',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'hearty',
+          emotes: { princess: '😮', hearty: '🌈', spidey: '💡' }, action: 'send_heart',
           text: {
-            zh: '可是橋上有三塊發光魔法磚不見了！只要找出圖案和數字的祕密規律，就能把彩虹橋一格一格修好喔！',
-            en: 'Wait—three glowing rainbow tiles are missing! If we spot the secret pattern in the shapes and numbers, we can fix the bridge!'
+            zh: '啾啾～可是彩虹橋上有三塊發光魔法磚不見了！艾琳公主、彼得，我們跟小隊長一起找出規律，把彩虹橋補好吧！',
+            en: 'Choo-choo! Three glowing rainbow tiles are missing! Let’s spot the secret pattern with our Captain to rebuild the bridge!'
           }
         },
         {
@@ -263,10 +322,12 @@ window.STORY_DATA = {
           tag: { zh: '🌈 段落任務 1：找出規律修復彩虹橋', en: '🌈 Story Quest 1: Pattern Bridge Builder' }
         },
         {
-          type: 'dialogue', scene: 'bridge', speaker: 'ghost', mood: '🃏',
+          type: 'dialogue', scene: 'bridge',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'spidey',
+          emotes: { princess: '✨', hearty: '🌟', spidey: '🕸️' }, action: 'send_magic',
           text: {
-            zh: '彩虹橋全部發光了！現在只剩最後一道「星願記憶大門」，只要把我們大家的 3D 夥伴卡片配對成功，派對煙火就會盛大展開！',
-            en: 'The Rainbow Bridge is glowing! One last step: match our 3D hero & fairy cards on the Memory Gate to start the grand celebration!'
+            zh: '整座彩虹橋都亮起來啦！公主，前方就是最後一道「夥伴記憶大門」，只要把大家的 3D 卡片配對成功就能開門！',
+            en: 'The whole Rainbow Bridge is glowing! Princess, one last Memory Gate ahead—match our 3D friend cards to open it!'
           }
         },
         {
@@ -274,17 +335,21 @@ window.STORY_DATA = {
           tag: { zh: '✨ 壓軸任務：3D 夥伴記憶翻牌', en: '✨ Final Quest: 3D Friends Memory Match' }
         },
         {
-          type: 'dialogue', scene: 'bridge', speaker: 'princess', mood: '👑',
+          type: 'dialogue', scene: 'bridge',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'princess',
+          emotes: { princess: '👑', hearty: '💖', spidey: '🎉' }, action: 'highfive',
           text: {
-            zh: '四顆星願水晶全部合而為一了！天燈飄上星空，煙火綻放——你是最勇敢、最聰明又最有愛心的星願大隊長！',
-            en: 'All four Starwish Crystals united! Sky lanterns and fireworks fill the night—you are the bravest, smartest, kindest Starwish Captain!'
+            zh: '四顆星願水晶合而為一了！哈蒂、彼得，你看滿天的金色煙火！謝謝你，最棒的小小星願大隊長！',
+            en: 'All four Starwish Crystals are united! Hearty, Spidey—look at the golden fireworks! Thank you, Starwish Captain!'
           }
         },
         {
-          type: 'dialogue', scene: 'bridge', speaker: 'spidey', mood: '🎉',
+          type: 'dialogue', scene: 'bridge',
+          cast: ['princess', 'hearty', 'spidey'], speaker: 'hearty',
+          emotes: { princess: '🎆', hearty: '🥳', spidey: '🏆' }, action: 'team_cheer',
           text: {
-            zh: '公主、愛心萌可、蜘蛛小隊全體向你致敬！我們還送你超多閃亮貼紙，快去貼紙冊佈置屬於你的 3D 夢幻世界吧！',
-            en: 'The Princess, Heart Fairy, and Team Spidey all cheer for you! Go decorate your own 3D dream scene in the Sticker Album!'
+            zh: '啾啾～派對開始囉！公主、愛心萌可和蜘蛛小隊一起為你拍拍手，快去貼紙冊佈置屬於你的 3D 夢幻城堡吧！',
+            en: 'Choo-choo, party time! The Princess, Hearty, and Team Spidey all cheer for you! Go play in the 3D Sticker Album!'
           }
         }
       ]
