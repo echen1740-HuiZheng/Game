@@ -6,27 +6,37 @@ window.STORY_DATA = {
     princess: {
       id: 'princess',
       portrait: 'assets/char-princess.jpg',
-      name: { zh: '👑 冰雪玫瑰公主 艾琳', en: '👑 Princess Elin' }
+      anim: 'anim-royal',
+      name: { zh: '👑 冰雪玫瑰公主 艾琳', en: '👑 Princess Elin' },
+      greet: { zh: '你好呀，小小魔法師！我是艾琳公主，一起點亮城堡吧！', en: 'Hello, little magician! I am Princess Elin! Let’s sparkle!' }
     },
     hearty: {
       id: 'hearty',
       portrait: 'assets/char-hearty.jpg',
-      name: { zh: '💖 愛心萌可 哈蒂', en: '💖 Hearty the Heart Fairy' }
+      anim: 'anim-fairy',
+      name: { zh: '💖 愛心萌可 哈蒂', en: '💖 Hearty the Heart Fairy' },
+      greet: { zh: '啾啾～我是粉紅愛心萌可哈蒂！最喜歡跟你一起玩了！', en: 'Choo-choo! I am Hearty the Heart Fairy! So happy to play with you!' }
     },
     spidey: {
       id: 'spidey',
       portrait: 'assets/char-spidey.jpg',
-      name: { zh: '🕷️ 小蜘蛛 彼得', en: '🕷️ Spidey' }
+      anim: 'anim-web',
+      name: { zh: '🕷️ 小蜘蛛 彼得', en: '🕷️ Spidey' },
+      greet: { zh: '嘿！我是小蜘蛛彼得！準備好發射蛛絲了嗎？Go Webs Go！', en: 'Hey team! I’m Spidey! Ready to sling some webs? Go Webs Go!' }
     },
     ghost: {
       id: 'ghost',
       portrait: 'assets/char-ghost.jpg',
-      name: { zh: '🕸️ 幽靈蜘蛛 關', en: '🕸️ Ghost-Spider' }
+      anim: 'anim-web',
+      name: { zh: '🕸️ 幽靈蜘蛛 關', en: '🕸️ Ghost-Spider' },
+      greet: { zh: '哈囉夥伴！我是幽靈蜘蛛關，跟著音樂節奏一起出發吧！', en: 'Hi friend! I’m Ghost-Spider! Let’s swing into adventure!' }
     },
     spin: {
       id: 'spin',
       portrait: 'assets/char-spin.jpg',
-      name: { zh: '⚡ 電光蜘蛛 邁爾斯', en: '⚡ Spin (Miles)' }
+      anim: 'anim-web',
+      name: { zh: '⚡ 電光蜘蛛 邁爾斯', en: '⚡ Spin (Miles)' },
+      greet: { zh: '耶！我是電光邁爾斯！電光蛛絲隨時準備幫忙！', en: 'Yeah! I’m Spin! My electro-webs are charged and ready!' }
     }
   },
 

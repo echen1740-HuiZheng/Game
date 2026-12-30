@@ -34,6 +34,9 @@
       <button id="btn-lang" class="pill-btn lang-pill">
         <span id="lang-flag">🇹🇼</span><strong id="lang-text">中文 → EN</strong>
       </button>
+      <button id="btn-bgm-toggle" class="pill-btn icon-only-pill bgm-pill" title="背景音樂 / Music">
+        <span id="bgm-icon">🎵</span>
+      </button>
       <button id="btn-voice-toggle" class="pill-btn icon-only-pill" title="語音朗讀 / Voice">
         <span id="voice-icon">🔊</span>
       </button>
@@ -50,10 +53,24 @@
         <img src="assets/scene-prologue.jpg" alt="Starwish Kingdom" class="cinema-hero-img" />
         <div class="cinema-hero-scrim"></div>
         <div class="cinema-hero-cast">
-          <img src="assets/char-princess.jpg" alt="Princess" class="cast-avatar cast-princess" />
-          <img src="assets/char-hearty.jpg" alt="Heart Fairy" class="cast-avatar cast-hearty" />
-          <img src="assets/char-spidey.jpg" alt="Spidey" class="cast-avatar cast-spidey" />
-          <img src="assets/char-ghost.jpg" alt="Ghost-Spider" class="cast-avatar cast-ghost" />
+          <div class="cinema-hero-cast-row">
+            <button class="cast-btn" data-greet="princess" title="艾琳公主">
+              <img src="assets/char-princess.jpg" alt="Princess" class="cast-avatar cast-princess" />
+            </button>
+            <button class="cast-btn" data-greet="hearty" title="愛心萌可">
+              <img src="assets/char-hearty.jpg" alt="Heart Fairy" class="cast-avatar cast-hearty" />
+            </button>
+            <button class="cast-btn" data-greet="spidey" title="小蜘蛛彼得">
+              <img src="assets/char-spidey.jpg" alt="Spidey" class="cast-avatar cast-spidey" />
+            </button>
+            <button class="cast-btn" data-greet="ghost" title="幽靈蜘蛛關">
+              <img src="assets/char-ghost.jpg" alt="Ghost-Spider" class="cast-avatar cast-ghost" />
+            </button>
+            <button class="cast-btn" data-greet="spin" title="電光邁爾斯">
+              <img src="assets/char-spin.jpg" alt="Spin" class="cast-avatar cast-spin" />
+            </button>
+          </div>
+          <div id="home-cast-bubble" class="home-cast-bubble" data-i18n="tap_char_greet">👆 點點角色聽他們用不同聲音打招呼！</div>
         </div>
         <div class="cinema-hero-content">
           <span class="hero-pill-tag" data-i18n="hero_badge">✨ 3D 繪本故事 × 雙語互動小遊戲（6–7歲）✨</span>
@@ -178,19 +195,28 @@
         <img id="cinema-bg" src="assets/scene-prologue.jpg" alt="Story Scene" class="cinema-bg" />
         <div class="cinema-vignette"></div>
 
-        <!-- Floating sparkle particles over scene -->
-        <div class="cinema-sparkles" aria-hidden="true"><span>✨</span><span>⭐</span><span>✨</span></div>
+        <!-- Dynamic per-scene animated particles & web/wing effects -->
+        <div id="cinema-fx-layer" class="cinema-fx-layer" aria-hidden="true"></div>
 
-        <!-- Active Speaker Large Portrait Pop-in (Visible during Dialogue mode) -->
+        <!-- Active Speaker Animated Character Rig -->
         <div id="vn-dialogue-layer" class="vn-dialogue-layer">
-          <div class="vn-portrait-wrap" id="vn-portrait-wrap">
-            <img id="vn-portrait" src="assets/char-princess.jpg" alt="Speaker" class="vn-portrait" />
-            <span class="vn-mood-badge" id="vn-mood-badge">✨</span>
+          <div class="vn-actor-stage" id="vn-actor-stage">
+            <div class="actor-web-rope" aria-hidden="true"></div>
+            <div class="actor-fairy-wing wing-left" aria-hidden="true"></div>
+            <div class="actor-fairy-wing wing-right" aria-hidden="true"></div>
+            <div class="vn-portrait-wrap" id="vn-portrait-wrap">
+              <div class="voice-ring-pulse" aria-hidden="true"></div>
+              <img id="vn-portrait" src="assets/char-princess.jpg" alt="Speaker" class="vn-portrait" />
+              <span class="vn-mood-badge" id="vn-mood-badge">✨</span>
+            </div>
           </div>
 
           <div class="vn-dialog-card">
             <div class="vn-speaker-bar">
-              <span class="vn-speaker-name" id="vn-speaker-name">冰雪玫瑰公主 艾琳</span>
+              <div class="vn-speaker-left">
+                <span class="vn-speaker-name" id="vn-speaker-name">冰雪玫瑰公主 艾琳</span>
+                <span class="voice-eq hidden" id="vn-voice-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
               <button id="btn-vn-speak" class="mini-speak-btn"><span>🔊</span> <span data-i18n="btn_read_aloud">再聽一次</span></button>
             </div>
             <p class="vn-line-text" id="vn-line-text"></p>
@@ -320,8 +346,9 @@
         </div>
       </div>
       <div class="parent-section parent-toggles">
+        <label class="toggle-row"><span data-i18n="opt_bgm">🎵 夢幻分場景背景音樂</span><input type="checkbox" id="chk-bgm" checked /></label>
         <label class="toggle-row"><span data-i18n="opt_voice">🔊 自動語音朗讀對話與題目</span><input type="checkbox" id="chk-auto-voice" checked /></label>
-        <label class="toggle-row"><span data-i18n="opt_sfx">🎵 互動遊戲音效</span><input type="checkbox" id="chk-sfx" checked /></label>
+        <label class="toggle-row"><span data-i18n="opt_sfx">✨ 互動點擊與過關音效</span><input type="checkbox" id="chk-sfx" checked /></label>
       </div>
       <div class="parent-footer">
         <button id="btn-reset-progress" class="action-btn danger-btn small-btn" data-i18n="btn_reset">🗑️ 清除紀錄</button>

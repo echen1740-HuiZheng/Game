@@ -58,7 +58,14 @@ html, body {
 .sticker-pill { background: #fff0f7; border-color: #ffb0d3; box-shadow: 0 3px 0 #f48fb1; color: #b81d66; }
 .badge-count { background: var(--pink); color: #fff; font-size: 0.78rem; padding: 1px 7px; border-radius: 999px; }
 .lang-pill { background: #edf7ff; border-color: #8fd3ff; box-shadow: 0 3px 0 #5eb8ff; color: #0b63a8; }
+.bgm-pill { background: #f3e8ff; border-color: #c4b5fd; box-shadow: 0 3px 0 #a78bfa; color: #6d28d9; }
+.bgm-pill.is-playing span { display: inline-block; animation: musicNoteDance 1.2s ease-in-out infinite; }
 .icon-only-pill { padding: 8px 11px; font-size: 1.1rem; }
+
+@keyframes musicNoteDance {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-3px) rotate(8deg); }
+}
 
 .app-main { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 18px 16px 48px; }
 .screen { display: none; animation: fadeSlideIn 0.32s ease; }
@@ -104,20 +111,42 @@ html, body {
   background: linear-gradient(100deg, rgba(24, 11, 56, 0.86) 0%, rgba(24, 11, 56, 0.62) 52%, rgba(24, 11, 56, 0.14) 100%);
 }
 .cinema-hero-cast {
-  position: absolute; top: 18px; right: 20px; z-index: 3;
-  display: flex; align-items: center;
+  position: absolute; top: 16px; right: 18px; z-index: 4;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
 }
+.cinema-hero-cast-row { display: flex; align-items: center; }
+.cast-btn {
+  background: none; border: none; padding: 0; cursor: pointer;
+  margin-left: -10px; position: relative; transition: transform 0.2s;
+  animation: castFloat 3.4s ease-in-out infinite;
+}
+.cast-btn:first-child { margin-left: 0; }
+.cast-btn:nth-child(2) { animation-delay: 0.4s; }
+.cast-btn:nth-child(3) { animation-delay: 0.8s; }
+.cast-btn:nth-child(4) { animation-delay: 1.2s; }
+.cast-btn:nth-child(5) { animation-delay: 1.6s; }
+.cast-btn:hover { transform: translateY(-6px) scale(1.12) !important; z-index: 6; }
+.cast-btn.cast-jumping { animation: heroCheerJump 0.65s ease !important; z-index: 8; }
 .cast-avatar {
-  width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
-  border: 3.5px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  margin-left: -12px; transition: transform 0.2s;
+  width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+  border: 3.5px solid #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+  display: block;
 }
-.cast-avatar:first-child { margin-left: 0; }
-.cast-avatar:hover { transform: translateY(-5px) scale(1.1); z-index: 4; }
 .cast-princess { border-color: #93c5fd; }
 .cast-hearty { border-color: #ff85c0; }
 .cast-spidey { border-color: #f87171; }
 .cast-ghost { border-color: #e879f9; }
+.cast-spin { border-color: #fbbf24; }
+.home-cast-bubble {
+  background: rgba(255, 255, 255, 0.94); color: #3b1f6e;
+  font-size: 0.84rem; font-weight: 800; padding: 6px 13px; border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24); max-width: 310px; text-align: right;
+  animation: fadeSlideIn 0.25s ease;
+}
+@keyframes castFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
 
 .cinema-hero-content { position: relative; z-index: 3; padding: 28px 30px; max-width: 660px; color: #fff; }
 .hero-pill-tag {
@@ -199,24 +228,103 @@ html, body {
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(18, 9, 44, 0.08) 0%, rgba(18, 9, 44, 0.25) 55%, rgba(18, 9, 44, 0.78) 100%);
 }
-.cinema-sparkles { position: absolute; inset: 0; pointer-events: none; }
-.cinema-sparkles span { position: absolute; font-size: 1.6rem; opacity: 0.75; animation: gentleBounce 3s infinite; }
-.cinema-sparkles span:nth-child(1) { top: 14%; left: 10%; }
-.cinema-sparkles span:nth-child(2) { top: 18%; right: 14%; animation-delay: 1s; }
-.cinema-sparkles span:nth-child(3) { top: 40%; right: 8%; animation-delay: 1.8s; }
+/* Dynamic Scene Particles */
+.cinema-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.fx-particle {
+  position: absolute; pointer-events: none; user-select: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+.fx-fall { animation: fxFall linear infinite; }
+.fx-rise { animation: fxRise ease-in-out infinite; }
+.fx-burst { animation: fxFirework ease-out infinite; }
+.fx-zip { animation: fxZip linear infinite; }
 
-/* Visual Novel Dialogue Overlay */
+@keyframes fxFall {
+  0% { transform: translate(0, -10%) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.92; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(45px, 420px) rotate(220deg); opacity: 0; }
+}
+@keyframes fxRise {
+  0% { transform: translate(0, 20px) scale(0.75); opacity: 0; }
+  20% { opacity: 0.95; }
+  80% { opacity: 0.85; }
+  100% { transform: translate(-24px, -280px) scale(1.2); opacity: 0; }
+}
+@keyframes fxFirework {
+  0% { transform: scale(0.2); opacity: 0; }
+  30% { transform: scale(1.35); opacity: 1; }
+  75% { transform: scale(1.7); opacity: 0.6; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes fxZip {
+  0% { transform: translate(-60px, -40px) scale(0.8); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate(160px, 90px) scale(1.2); opacity: 0; }
+}
+
+/* Visual Novel Animated Character Actor Stage */
 .vn-dialogue-layer {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
   padding: 16px 20px 18px;
-  display: flex; align-items: flex-end; gap: 18px;
+  display: flex; align-items: flex-end; gap: 20px;
 }
+.vn-actor-stage {
+  position: relative; flex-shrink: 0;
+  width: 154px; height: 154px;
+  display: flex; align-items: center; justify-content: center;
+  transform-origin: center top;
+}
+
+/* Spidey / Ghost / Spin swinging web rope */
+.actor-web-rope {
+  display: none; position: absolute; left: 50%; bottom: 135px;
+  width: 4px; height: 340px; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, #ffffff 0 12px, rgba(186, 230, 253, 0.7) 12px 18px);
+  box-shadow: 0 0 10px #38bdf8; border-radius: 4px; pointer-events: none;
+}
+.vn-actor-stage.anim-web { animation: webSwing 3.2s ease-in-out infinite; }
+.vn-actor-stage.anim-web .actor-web-rope { display: block; }
+
+/* Hearty Fairy fluttering crystal wings */
+.actor-fairy-wing {
+  display: none; position: absolute; top: 38px;
+  width: 62px; height: 42px; border-radius: 60% 40% 55% 45%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 182, 225, 0.75), rgba(167, 243, 208, 0.6));
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 14px rgba(255, 133, 192, 0.75);
+  pointer-events: none;
+}
+.wing-left { left: -34px; transform-origin: right center; animation: flapLeft 0.48s ease-in-out infinite alternate; }
+.wing-right { right: -34px; transform-origin: left center; animation: flapRight 0.48s ease-in-out infinite alternate; }
+.vn-actor-stage.anim-fairy { animation: fairyHover 2.2s ease-in-out infinite; }
+.vn-actor-stage.anim-fairy .actor-fairy-wing { display: block; }
+
+/* Princess graceful royal shimmer float */
+.vn-actor-stage.anim-royal { animation: royalFloat 3.4s ease-in-out infinite; }
+
+/* Active Talking Animation synced with SpeechSynthesis */
+.vn-actor-stage.is-speaking .vn-portrait-wrap {
+  animation: talkBounce 0.42s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.55), 0 14px 34px rgba(255, 95, 162, 0.55);
+}
+.voice-ring-pulse {
+  position: absolute; inset: -8px; border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.85); opacity: 0; pointer-events: none;
+}
+.vn-actor-stage.is-speaking .voice-ring-pulse {
+  animation: ringWave 1.1s ease-out infinite;
+}
+.vn-actor-stage.is-speaking .vn-mood-badge {
+  animation: moodDance 0.5s ease-in-out infinite alternate;
+}
+
 .vn-portrait-wrap {
   position: relative; flex-shrink: 0;
-  width: 142px; height: 142px; border-radius: 50%;
+  width: 146px; height: 146px; border-radius: 50%;
   padding: 5px; background: linear-gradient(135deg, #ff5fa2, #ffd43b, #38bdf8);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  animation: portraitPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: portraitPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .vn-portrait {
   width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
@@ -224,10 +332,69 @@ html, body {
 }
 .vn-mood-badge {
   position: absolute; right: 2px; bottom: 2px;
-  width: 40px; height: 40px; border-radius: 50%;
+  width: 42px; height: 42px; border-radius: 50%;
   background: #fff; border: 3px solid #ff85c0;
-  display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Speaker voice equalizer bars */
+.vn-speaker-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.voice-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; padding: 0 4px; }
+.voice-eq i {
+  display: block; width: 4px; border-radius: 4px;
+  background: linear-gradient(180deg, #ff5fa2, #7c4dff);
+  animation: eqBounce 0.45s ease-in-out infinite alternate;
+}
+.voice-eq i:nth-child(1) { height: 8px; animation-delay: 0s; }
+.voice-eq i:nth-child(2) { height: 16px; animation-delay: 0.15s; }
+.voice-eq i:nth-child(3) { height: 11px; animation-delay: 0.28s; }
+
+/* Mini-game guide avatar reactions */
+.mg-guide-avatar.mg-cheer, .feedback-char-img.mg-cheer { animation: heroCheerJump 0.65s ease; }
+.mg-guide-avatar.mg-encourage { animation: wiggle 0.4s ease; }
+
+@keyframes webSwing {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-6px); }
+}
+@keyframes fairyHover {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.03); }
+}
+@keyframes royalFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+@keyframes flapLeft {
+  0% { transform: rotate(-16deg) scaleX(1); }
+  100% { transform: rotate(18deg) scaleX(0.68); }
+}
+@keyframes flapRight {
+  0% { transform: rotate(16deg) scaleX(1); }
+  100% { transform: rotate(-18deg) scaleX(0.68); }
+}
+@keyframes talkBounce {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-7px) scale(1.05); }
+}
+@keyframes ringWave {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes moodDance {
+  0% { transform: scale(1) rotate(-8deg); }
+  100% { transform: scale(1.18) rotate(10deg); }
+}
+@keyframes eqBounce {
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1.15); }
+}
+@keyframes heroCheerJump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-18px) scale(1.14) rotate(-6deg); }
+  65% { transform: translateY(-6px) scale(1.08) rotate(6deg); }
+  100% { transform: translateY(0) scale(1) rotate(0); }
 }
 
 .vn-dialog-card {
