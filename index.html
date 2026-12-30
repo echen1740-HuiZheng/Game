@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>星願魔法大冒險 | Starwish Magic Adventure</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <svg id="web-fx-layer" class="web-fx-layer" aria-hidden="true">
+    <line id="web-line-main" x1="0" y1="0" x2="0" y2="0" />
+    <circle id="web-impact" cx="0" cy="0" r="0" />
+  </svg>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <button id="btn-home" class="pill-btn hidden" aria-label="Home">
+        <span>🏠</span><span class="btn-label" data-i18n="nav_home">回首頁</span>
+      </button>
+      <div class="brand-badge" id="brand-badge">
+        <span class="brand-star">🌟</span>
+        <span class="brand-title" data-i18n="app_title">星願魔法大冒險</span>
+      </div>
+    </div>
+
+    <div class="top-bar-right">
+      <div class="star-counter"><span>⭐</span><strong id="total-stars-count">0</strong></div>
+      <button id="btn-stickers" class="pill-btn sticker-pill">
+        <span>📒</span><span class="btn-label" data-i18n="nav_stickers">貼紙冊</span>
+        <span class="badge-count" id="sticker-badge-count">1/16</span>
+      </button>
+      <button id="btn-lang" class="pill-btn lang-pill">
+        <span id="lang-flag">🇹🇼</span><strong id="lang-text">中文 → EN</strong>
+      </button>
+      <button id="btn-voice-toggle" class="pill-btn icon-only-pill" title="語音朗讀 / Voice">
+        <span id="voice-icon">🔊</span>
+      </button>
+      <button id="btn-parent" class="pill-btn icon-only-pill" title="家長小角落 / Parent">
+        <span>⚙️</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== SCREEN 1: HOME / CHAPTER MAP ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="cinema-hero">
+        <img src="assets/scene-prologue.jpg" alt="Starwish Kingdom" class="cinema-hero-img" />
+        <div class="cinema-hero-scrim"></div>
+        <div class="cinema-hero-cast">
+          <img src="assets/char-princess.jpg" alt="Princess" class="cast-avatar cast-princess" />
+          <img src="assets/char-hearty.jpg" alt="Heart Fairy" class="cast-avatar cast-hearty" />
+          <img src="assets/char-spidey.jpg" alt="Spidey" class="cast-avatar cast-spidey" />
+          <img src="assets/char-ghost.jpg" alt="Ghost-Spider" class="cast-avatar cast-ghost" />
+        </div>
+        <div class="cinema-hero-content">
+          <span class="hero-pill-tag" data-i18n="hero_badge">✨ 3D 繪本故事 × 雙語互動小遊戲（6–7歲）✨</span>
+          <h1 class="hero-title" data-i18n="hero_title">星願魔法大冒險</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            跟著艾琳公主、愛心萌可與蜘蛛小隊展開故事對話，在精彩段落破關小遊戲，找回四顆星願水晶！
+          </p>
+          <div class="hero-cta-row">
+            <button id="btn-start-full-story" class="action-btn primary-btn pulse-btn">
+              <span>📖</span><span data-i18n="btn_start_story_mode">從序幕開始完整故事！▶</span>
+            </button>
+            <div class="crystal-tracker" title="星願水晶進度">
+              <span class="crystal-slot" data-world="princess">💎</span>
+              <span class="crystal-slot" data-world="teenieping">💖</span>
+              <span class="crystal-slot" data-world="spidey">🕸️</span>
+              <span class="crystal-slot" data-world="bridge">🌈</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-heading" data-i18n="choose_chapter">🎬 或是直接挑選故事章節</h2>
+
+      <div class="chapter-grid">
+        <article class="chapter-card" data-chapter="princess" tabindex="0" role="button">
+          <div class="chapter-thumb">
+            <img src="assets/scene-princess.jpg" alt="Chapter 1" />
+            <span class="chapter-num math-chip" data-i18n="ch1_badge">第 1 章・魔法數學</span>
+            <span class="world-stars-pill" id="stars-princess">⭐ 0</span>
+          </div>
+          <div class="chapter-body">
+            <div class="chapter-title-row">
+              <img src="assets/char-princess.jpg" alt="" class="mini-char-dot" />
+              <h3 data-i18n="w1_title">公主的冰雪玫瑰城堡</h3>
+            </div>
+            <p data-i18n="w1_desc">和艾琳公主、愛心萌可對話，用魔法數字與比大小點亮水晶燈！</p>
+            <div class="chapter-footer">
+              <span class="world-skill" data-i18n="w1_skill">故事對話＋20以內加減</span>
+              <span class="play-arrow" data-i18n="btn_enter_ch">進入故事 ▶</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-chapter="teenieping" tabindex="0" role="button">
+          <div class="chapter-thumb">
+            <img src="assets/scene-teenieping.jpg" alt="Chapter 2" />
+            <span class="chapter-num sel-chip" data-i18n="ch2_badge">第 2 章・情緒品格</span>
+            <span class="world-stars-pill" id="stars-teenieping">⭐ 0</span>
+          </div>
+          <div class="chapter-body">
+            <div class="chapter-title-row">
+              <img src="assets/char-hearty.jpg" alt="" class="mini-char-dot" />
+              <h3 data-i18n="w2_title">愛心萌可的心情花園</h3>
+            </div>
+            <p data-i18n="w2_desc">愛心萌可與幽靈蜘蛛合力安撫害羞、生氣與難過的小精靈！</p>
+            <div class="chapter-footer">
+              <span class="world-skill" data-i18n="w2_skill">故事對話＋情緒與同理心</span>
+              <span class="play-arrow" data-i18n="btn_enter_ch">進入故事 ▶</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-chapter="spidey" tabindex="0" role="button">
+          <div class="chapter-thumb">
+            <img src="assets/scene-spidey.jpg" alt="Chapter 3" />
+            <span class="chapter-num eng-chip" data-i18n="ch3_badge">第 3 章・英文冒險</span>
+            <span class="world-stars-pill" id="stars-spidey">⭐ 0</span>
+          </div>
+          <div class="chapter-body">
+            <div class="chapter-title-row">
+              <img src="assets/char-spidey.jpg" alt="" class="mini-char-dot" />
+              <h3 data-i18n="w3_title">蜘蛛小隊的城市守護</h3>
+            </div>
+            <p data-i18n="w3_desc">和彼得、關、阿旋一起聽英文對講機、發射蛛絲奪回寶箱！</p>
+            <div class="chapter-footer">
+              <span class="world-skill" data-i18n="w3_skill">故事對話＋英文聽力拼字</span>
+              <span class="play-arrow" data-i18n="btn_enter_ch">進入故事 ▶</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter-card" data-chapter="bridge" tabindex="0" role="button">
+          <div class="chapter-thumb">
+            <img src="assets/scene-bridge.jpg" alt="Chapter 4" />
+            <span class="chapter-num logic-chip" data-i18n="ch4_badge">第 4 章・大結局派對</span>
+            <span class="world-stars-pill" id="stars-bridge">⭐ 0</span>
+          </div>
+          <div class="chapter-body">
+            <div class="chapter-title-row">
+              <img src="assets/char-ghost.jpg" alt="" class="mini-char-dot" />
+              <h3 data-i18n="w4_title">全員集合！彩虹邏輯橋</h3>
+            </div>
+            <p data-i18n="w4_desc">公主、萌可與蜘蛛小隊全員登場！修好彩虹橋開啟煙火派對！</p>
+            <div class="chapter-footer">
+              <span class="world-skill" data-i18n="w4_skill">大結局＋規律＆記憶翻牌</span>
+              <span class="play-arrow" data-i18n="btn_enter_ch">進入故事 ▶</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: INTERACTIVE STORYBOOK & MINI-GAME THEATER ==================== -->
+    <section id="screen-theater" class="screen">
+      <!-- Episode Progress Bar -->
+      <div class="theater-hud">
+        <div class="hud-chapter-pill">
+          <span id="theater-ch-icon">📖</span>
+          <strong id="theater-ch-title">序幕：星願樹的奇蹟</strong>
+        </div>
+        <div class="hud-progress-wrap">
+          <div class="hud-progress-track">
+            <div id="theater-progress-fill" class="hud-progress-fill" style="width: 10%"></div>
+          </div>
+          <span id="theater-step-label" class="hud-step-label">1 / 6</span>
+        </div>
+        <div class="hud-stars"><span>⭐</span><strong id="round-stars">0</strong></div>
+      </div>
+
+      <!-- 3D Cinematic Stage -->
+      <div class="cinema-stage" id="cinema-stage">
+        <img id="cinema-bg" src="assets/scene-prologue.jpg" alt="Story Scene" class="cinema-bg" />
+        <div class="cinema-vignette"></div>
+
+        <!-- Floating sparkle particles over scene -->
+        <div class="cinema-sparkles" aria-hidden="true"><span>✨</span><span>⭐</span><span>✨</span></div>
+
+        <!-- Active Speaker Large Portrait Pop-in (Visible during Dialogue mode) -->
+        <div id="vn-dialogue-layer" class="vn-dialogue-layer">
+          <div class="vn-portrait-wrap" id="vn-portrait-wrap">
+            <img id="vn-portrait" src="assets/char-princess.jpg" alt="Speaker" class="vn-portrait" />
+            <span class="vn-mood-badge" id="vn-mood-badge">✨</span>
+          </div>
+
+          <div class="vn-dialog-card">
+            <div class="vn-speaker-bar">
+              <span class="vn-speaker-name" id="vn-speaker-name">冰雪玫瑰公主 艾琳</span>
+              <button id="btn-vn-speak" class="mini-speak-btn"><span>🔊</span> <span data-i18n="btn_read_aloud">再聽一次</span></button>
+            </div>
+            <p class="vn-line-text" id="vn-line-text"></p>
+
+            <!-- Optional Interactive Story Reply Choices -->
+            <div id="vn-choices-row" class="vn-choices-row hidden"></div>
+
+            <!-- Next Dialogue Button -->
+            <div id="vn-next-row" class="vn-next-row">
+              <button id="btn-vn-next" class="action-btn primary-btn pulse-btn">
+                <span id="btn-vn-next-label" data-i18n="btn_continue">繼續故事 ▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story-Integrated Mini-Game Panel (Slides smoothly right under the 3D scene!) -->
+      <div id="minigame-panel" class="minigame-panel hidden">
+        <div class="minigame-header">
+          <div class="mg-guide-chip">
+            <img id="mg-guide-img" src="assets/char-princess.jpg" alt="" class="mg-guide-avatar" />
+            <div>
+              <span class="mg-tag" id="mg-tag">✨ 段落小遊戲挑戰</span>
+              <p class="mg-prompt" id="mg-prompt"></p>
+            </div>
+          </div>
+          <button id="btn-mg-speak" class="mini-speak-btn">🔊 <span data-i18n="btn_read_aloud">再聽一次</span></button>
+        </div>
+
+        <div id="minigame-body" class="minigame-body"></div>
+
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <img id="feedback-avatar-img" src="assets/char-princess.jpg" alt="" class="feedback-char-img" />
+          <div class="feedback-text-wrap">
+            <strong id="feedback-title"></strong>
+            <p id="feedback-detail"></p>
+          </div>
+          <button id="btn-next-q" class="action-btn primary-btn small-btn hidden" data-i18n="btn_next">下一題 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: STICKER ALBUM ==================== -->
+    <section id="screen-stickers" class="screen">
+      <div class="sticker-header-bar">
+        <div>
+          <h2 class="section-heading" style="margin:0" data-i18n="album_title">📒 我的星願貼紙冊</h2>
+          <p class="album-sub" data-i18n="album_sub">點一下已解鎖的貼紙放到 3D 場景畫布上，自由拖曳擺放（點兩下移除）！</p>
+        </div>
+        <div class="album-scene-switcher">
+          <button class="scene-chip active" data-bg="assets/scene-prologue.jpg" data-i18n="bg_meadow">🌈 星願樹</button>
+          <button class="scene-chip" data-bg="assets/scene-princess.jpg" data-i18n="bg_castle">👑 公主大廳</button>
+          <button class="scene-chip" data-bg="assets/scene-teenieping.jpg" data-i18n="bg_garden">💖 萌可花園</button>
+          <button class="scene-chip" data-bg="assets/scene-spidey.jpg" data-i18n="bg_city">🕸️ 蜘蛛城市</button>
+          <button class="scene-chip" data-bg="assets/scene-bridge.jpg" data-i18n="bg_bridge">🎆 煙火城堡</button>
+        </div>
+      </div>
+
+      <div class="album-layout">
+        <div class="sticker-canvas-panel">
+          <div id="sticker-stage" class="sticker-stage" style="background-image: url('assets/scene-prologue.jpg');">
+            <div id="stage-empty-hint" class="stage-empty-hint" data-i18n="stage_hint">
+              ✨ 點右邊已解鎖的角色或魔法貼紙放到 3D 場景上，拖曳移動位置喔！
+            </div>
+          </div>
+          <div class="stage-controls">
+            <button id="btn-clear-stage" class="action-btn ghost-btn small-btn" data-i18n="btn_clear_stage">🧹 清空畫布</button>
+            <button id="btn-magic-sparkle" class="action-btn secondary-btn small-btn" data-i18n="btn_sparkle_scene">✨ 施展閃亮魔法</button>
+          </div>
+        </div>
+
+        <div class="sticker-tray-panel">
+          <div class="tray-title-row">
+            <strong data-i18n="collected_label">已收集貼紙</strong>
+            <span id="tray-progress">1 / 16</span>
+          </div>
+          <div id="sticker-grid" class="sticker-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: CHAPTER CELEBRATION ==================== -->
+  <div id="modal-celebrate" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card celebrate-card">
+      <div class="celebrate-cast-row" id="cel-cast-row">
+        <img src="assets/char-princess.jpg" alt="" class="cel-char-pic" />
+        <img src="assets/char-hearty.jpg" alt="" class="cel-char-pic" />
+        <img src="assets/char-spidey.jpg" alt="" class="cel-char-pic" />
+      </div>
+      <h2 id="cel-title" class="cel-title">章節大成功！</h2>
+      <p id="cel-subtitle" class="cel-subtitle"></p>
+      <div class="cel-stars-row" id="cel-stars-row">⭐⭐⭐</div>
+
+      <div class="new-sticker-box" id="new-sticker-box">
+        <div class="new-sticker-tag" data-i18n="new_sticker_unlocked">🎉 獲得閃亮新貼紙！</div>
+        <div id="cel-sticker-visual" class="cel-sticker-visual">👑</div>
+        <div class="new-sticker-name" id="cel-sticker-name"></div>
+      </div>
+
+      <div class="cel-actions">
+        <button id="btn-cel-map" class="action-btn ghost-btn small-btn" data-i18n="btn_back_map">← 回首頁</button>
+        <button id="btn-cel-stickers" class="action-btn secondary-btn small-btn" data-i18n="btn_go_stickers">📒 去貼紙冊玩</button>
+        <button id="btn-cel-next-ch" class="action-btn primary-btn small-btn" data-i18n="btn_next_chapter">前往下一章 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PARENT CORNER ==================== -->
+  <div id="modal-parent" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card parent-card">
+      <div class="modal-header">
+        <h2 data-i18n="parent_title">👨‍👩‍👧 家長小角落</h2>
+        <button id="btn-close-parent" class="close-x" aria-label="Close">✕</button>
+      </div>
+      <div class="parent-section">
+        <h3 data-i18n="parent_stats_title">📊 寶貝的學習成長紀錄</h3>
+        <div class="stats-grid" id="parent-stats-grid"></div>
+      </div>
+      <div class="parent-section">
+        <h3 data-i18n="parent_diff_title">🎯 題目難度調整</h3>
+        <div class="diff-selector">
+          <button class="diff-btn" data-diff="easy" data-i18n="diff_easy">🌱 輕鬆 (5-6歲)</button>
+          <button class="diff-btn active" data-diff="standard" data-i18n="diff_standard">⭐ 標準 (6-7歲)</button>
+          <button class="diff-btn" data-diff="challenge" data-i18n="diff_challenge">🚀 挑戰 (7-8歲)</button>
+        </div>
+      </div>
+      <div class="parent-section parent-toggles">
+        <label class="toggle-row"><span data-i18n="opt_voice">🔊 自動語音朗讀對話與題目</span><input type="checkbox" id="chk-auto-voice" checked /></label>
+        <label class="toggle-row"><span data-i18n="opt_sfx">🎵 互動遊戲音效</span><input type="checkbox" id="chk-sfx" checked /></label>
+      </div>
+      <div class="parent-footer">
+        <button id="btn-reset-progress" class="action-btn danger-btn small-btn" data-i18n="btn_reset">🗑️ 清除紀錄</button>
+        <button id="btn-parent-done" class="action-btn primary-btn small-btn" data-i18n="btn_done">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/story-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
